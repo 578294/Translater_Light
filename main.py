@@ -27,15 +27,24 @@ class SimpleTranslator:
         try:
             response = requests.post(
                 f"{PROXYAPI_BASE_URL}/chat/completions",
-                headers={"Authorization": f"Bearer{PROXYAPI_KEY}"},
+                headers=headers,
                 json={
-                    "model": self.model,
-                    "messages": [
-                        {"role": "system", "content": "Ты переводчик. Переводи только текст"},
-                        {"role": "user", "content": prompt}
-                    ]
-                },
-                timeout=10
+                     "model": self.model,
+                     "messages": [
+                         {"role": "system", "content": "Ты переводчик. Переводи только текст"},
+                         {"role": "user", "content": prompt}
+                     ]
+                 },
+                timeout=30
+                # headers={"Authorization": f"Bearer{PROXYAPI_KEY}"},
+                # json={
+                #     "model": self.model,
+                #     "messages": [
+                #         {"role": "system", "content": "Ты переводчик. Переводи только текст"},
+                #         {"role": "user", "content": prompt}
+                #     ]
+                # },
+                # timeout=10
             )
 
             if response.status_code == 200:
